@@ -82,7 +82,7 @@ $cmdFile = Join-Path $tempRoot "pg_cron-build.cmd"
 # MSVC accepts only in C11 mode. The CL environment variable prepends the
 # option to every cl invocation under nmake (wal2json /std:c11 and pg_ivm
 # -Dc_std=c11 precedents for the same PG19 headers).
-$clEnvLine = if ($pgMajor -ge 19) { 'set "CL=/std:c11"' } else { '' }
+$clEnvLine = if ($pgMajor -ge 19) { 'set "CL=/std:c11 /O2"' } else { 'set "CL=/O2"' }
 
 @"
 @echo off
